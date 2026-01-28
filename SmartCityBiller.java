@@ -5,8 +5,12 @@ import java.util.Scanner;
 public class SmartCityBiller {
     private static final Scanner inputTaker = new Scanner(System.in);
 
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_RED = "\u001B[31m";
+    public static final String ANSI_GREEN = "\u001B[32m";
+
     //Electricity Part
-    private static void ElectricityDomesticBillGenerator(){
+    private static int ElectricityUnitInputTaker(){
         int unitsConsumed;
 
         //taking positive input
@@ -14,12 +18,27 @@ public class SmartCityBiller {
             System.out.print("Enter Units Consumed: ");
             unitsConsumed = inputTaker.nextInt();
             if(unitsConsumed < 0){
-                System.out.println("Negative numbers are not allowed.");
+                System.out.println(ANSI_RED + "Negative numbers are not allowed." + ANSI_RESET);
             }
             else{
                 break;
             }
         }
+
+        return unitsConsumed;
+    }
+    private static void ElectricityBillDisplayer(String ConnectionType, int unitsConsumed, int totalUnitCost, int fixedCharge, String extraOrRebate, float extraCharge, float totalBill){
+
+        System.out.println(ANSI_GREEN + "Bill Generated.\n" +
+                "Connection Type: " + ConnectionType + " Connection\n" +
+                "Units: " + unitsConsumed + "\n" +
+                "Energy Charge: " + totalUnitCost + "\n" +
+                "Fixed Charge: " + fixedCharge + "\n" +
+                extraOrRebate + ": " + extraCharge + "\n" +
+                "Total Bill: " + totalBill + ANSI_RESET);
+    }
+    private static void ElectricityDomesticBillGenerator(){
+        int unitsConsumed = ElectricityUnitInputTaker();
 
         int perUnitCost;
 
@@ -46,28 +65,10 @@ public class SmartCityBiller {
             totalBill *= (1f+surcharge);
         }
 
-        System.out.println("Bill Generated.\n" +
-                "Connection Type: Domestic Connection\n" +
-                "Units: " + unitsConsumed + "\n" +
-                "Energy Charge: " + totalUnitCost + "\n" +
-                "Fixed Charge: " + fixedCharge + "\n" +
-                "Extra: " + extraCharge + "\n" +
-                "Total Bill: " + totalBill);
+        ElectricityBillDisplayer("Domestic", unitsConsumed, totalUnitCost, fixedCharge, "Extra", extraCharge, totalBill);
     }
     private static void ElectricityCommercialBillGenerator() {
-        int unitsConsumed;
-
-        //taking positive input
-        while(true){
-            System.out.print("Enter Units Consumed: ");
-            unitsConsumed = inputTaker.nextInt();
-            if(unitsConsumed < 0){
-                System.out.println("Negative numbers are not allowed.");
-            }
-            else{
-                break;
-            }
-        }
+        int unitsConsumed = ElectricityUnitInputTaker();
 
         int perUnitCost;
 
@@ -88,28 +89,10 @@ public class SmartCityBiller {
 
         float extraCharge = 0f;
 
-        System.out.println("Bill Generated.\n" +
-                "Connection Type: Domestic Connection\n" +
-                "Units: " + unitsConsumed + "\n" +
-                "Energy Charge: " + totalUnitCost + "\n" +
-                "Fixed Charge: " + fixedCharge + "\n" +
-                "Extra: " + extraCharge + "\n" +
-                "Total Bill: " + totalBill);
+        ElectricityBillDisplayer("Commercial", unitsConsumed, totalUnitCost, fixedCharge, "Extra", extraCharge, totalBill);
     }
     private static void ElectricityIndustrialBillGenerator(){
-        int unitsConsumed;
-
-        //taking positive input
-        while(true){
-            System.out.print("Enter Units Consumed: ");
-            unitsConsumed = inputTaker.nextInt();
-            if(unitsConsumed < 0){
-                System.out.println("Negative numbers are not allowed.");
-            }
-            else{
-                break;
-            }
-        }
+        int unitsConsumed = ElectricityUnitInputTaker();
 
         int perUnitCost = 12;
 
@@ -126,14 +109,7 @@ public class SmartCityBiller {
             rebateAmount = totalBill * (rebatePercent);
             totalBill *= (1f-rebatePercent);
         }
-
-        System.out.println("Bill Generated.\n" +
-                "Connection Type: Domestic Connection\n" +
-                "Units: " + unitsConsumed + "\n" +
-                "Energy Charge: " + totalUnitCost + "\n" +
-                "Fixed Charge: " + fixedCharge + "\n" +
-                "Rebate: " + rebateAmount + "\n" +
-                "Total Bill: " + totalBill);
+        ElectricityBillDisplayer("Industrial", unitsConsumed, totalUnitCost, fixedCharge, "Rebate", rebateAmount, totalBill);
     }
     private static void ElectricityBillHandling(){
         while(true) {
@@ -165,7 +141,7 @@ public class SmartCityBiller {
                     return;
 
                 default:
-                    System.out.println("Invalid Choice !\n");
+                    System.out.println(ANSI_RED + "Invalid Choice !\n" + ANSI_RESET);
             }
         }
     }
@@ -179,7 +155,7 @@ public class SmartCityBiller {
             System.out.print("Enter Number of " + entityName + ": ");
             numberOfEntities = inputTaker.nextInt();
             if(numberOfEntities < 0){
-                System.out.println("Negative numbers are not allowed.");
+                System.out.println(ANSI_RED + "Negative numbers are not allowed." + ANSI_RESET);
             }
             else{
                 break;
@@ -197,11 +173,11 @@ public class SmartCityBiller {
             totalBill *= (1f+taxPercent);
         }
 
-        System.out.println("Bill Generated.\n" +
+        System.out.println(ANSI_GREEN + "Bill Generated.\n" +
                 entityName+ "s: " + numberOfEntities + "\n" +
                 "Per " + entityName + " Cost: " + perEntityCost + "\n" +
                 "Tax: " + extraCharge + "\n" +
-                "Total Bill: " + totalBill);
+                "Total Bill: " + totalBill + ANSI_RESET);
     }
     private static void WaterServiceBillHandling(){
         while(true){
@@ -234,7 +210,7 @@ public class SmartCityBiller {
                     return;
 
                 default:
-                    System.out.println("Invalid Choice !\n");
+                    System.out.println(ANSI_RED + "Invalid Choice !\n" + ANSI_RESET);
             }
         }
     }
@@ -252,7 +228,7 @@ public class SmartCityBiller {
                 break;
             }
             else{
-                System.out.println("Please Enter a Valid Duration.");
+                System.out.println(ANSI_RED + "Please Enter a Valid Duration." + ANSI_RESET);
             }
         }
 
@@ -277,12 +253,12 @@ public class SmartCityBiller {
             totalBill *= (1f - discountPercent);
         }
 
-        System.out.println("Bill Generated.\n" +
+        System.out.println(ANSI_GREEN + "Bill Generated.\n" +
                 "Plan: " + plan + "\n" +
                 "Plan Duration: " + durationOfPlan + "\n" +
                 "Plan Cost: " + planCost + "\n" +
                 "Discount: " + discountAmount + "\n" +
-                "Total Bill: " + totalBill);
+                "Total Bill: " + totalBill + ANSI_RESET);
     }
     private static void InternetServiceBillHandling(){
         while(true){
@@ -315,15 +291,17 @@ public class SmartCityBiller {
                     return;
 
                 default:
-                    System.out.println("Invalid Choice !\n");
+                    System.out.println(ANSI_RED + "Invalid Choice !\n" + ANSI_RESET);
             }
         }
     }
     public static void main(String[] args) {
-
+        int[] ans = {1,2};
+        System.out.println(ans);
         while(true){
             System.out.print("""
-                    \nMain Menu:
+                    \n----------------------
+                    Main Menu:
                     1. Electricity Service
                     2. Water Service
                     3. Internet Service
@@ -349,7 +327,7 @@ public class SmartCityBiller {
                     return;
 
                 default:
-                    System.out.println("Invalid Choice !\n");
+                    System.out.println(ANSI_RED + "Invalid Choice !\n" + ANSI_RESET);
             }
         }
     }
